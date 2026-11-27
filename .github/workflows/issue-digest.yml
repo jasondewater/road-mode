@@ -1,0 +1,45 @@
+name: Issue digest
+
+"on":
+  schedule:
+    - cron: '17 15 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Summarize open issues
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+        run: |
+          gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 30 \
+            --json number,title > "$RUNNER_TEMP/open-issues.json"
+
+          python3 - "$RUNNER_TEMP/open-issues.json" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import html
+          import json
+          import sys
+          import unicodedata
+          from pathlib import Path
+
+          issues = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          print("## Open issues\n")
+          if not issues:
+              print("No open issues.")
+              sys.exit(0)
+
+          print("Up to 30 recently opened issues, newest first.\n")
+          print("<pre>")
+          for issue in sorted(issues, key=lambda issue: issue["number"], reverse=True):
+              title = " ".join(issue["title"].split())
+              title = "".join(char for char in title if unicodedata.category(char)[0] != "C")
+              print(f'#{issue["number"]}  {html.escape(title[:160])}')
+          print("</pre>")
+          PY

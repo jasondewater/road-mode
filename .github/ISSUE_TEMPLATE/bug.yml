@@ -1,0 +1,24 @@
+name: Bug report
+description: Report behavior that differs from what you expected.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Keep titles and descriptions free of personal details, machine identifiers, file paths, credentials, and logs.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the steps using generic names and sample data.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Road Mode and macOS versions (optional)
+      placeholder: Road Mode 0.1.0, macOS 26.3

@@ -1,0 +1,20 @@
+name: Suggest an improvement
+description: Describe a task or decision Road Mode could make easier.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Keep titles and descriptions free of personal details, machine identifiers, file paths, credentials, and logs.
+  - type: textarea
+    id: situation
+    attributes:
+      label: What are you trying to do?
+      description: Describe where you get stuck or what takes extra effort.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should work differently?
+      description: Describe the behavior you want and how you would tell it worked.
+    validations:
+      required: true
